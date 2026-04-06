@@ -1,0 +1,66 @@
+[
+  {
+    "name": "Scott Moore",
+    "role": "Owner/General Contractor",
+    "phone": "(555) 123-4567",
+    "email": "scott@construction.com",
+    "responsibilities": ["Project oversight", "Client relations", "Permit coordination"],
+    "current_projects": ["PROJ-001", "PROJ-002", "PROJ-003"]
+  },
+  {
+    "name": "Sarah Chen",
+    "role": "Senior Project Manager",
+    "phone": "(555) 234-5678",
+    "email": "sarah@construction.com",
+    "responsibilities": ["Daily project management", "Subcontractor coordination", "Schedule management"],
+    "current_projects": ["PROJ-001"]
+  },
+  {
+    "name": "David Kim",
+    "role": "Project Manager",
+    "phone": "(555) 345-6789",
+    "email": "david@construction.com",
+    "responsibilities": ["Commercial projects", "Budget tracking", "Quality control"],
+    "current_projects": ["PROJ-002"]
+  },
+  {
+    "name": "Jennifer Walsh",
+    "role": "Project Manager",
+    "phone": "(555) 456-7890",
+    "email": "jennifer@construction.com",
+    "responsibilities": ["Residential projects", "Client communication", "Inspection scheduling"],
+    "current_projects": ["PROJ-003"]
+  },
+  {
+    "name": "Mike Rodriguez",
+    "role": "Permit Expediter",
+    "phone": "(555) 567-8901",
+    "email": "mike@permits.com",
+    "responsibilities": ["Permit applications", "City liaison", "Code compliance"],
+    "current_projects": ["PROJ-001", "PROJ-002", "PROJ-003"]
+  },
+  {
+    "name": "Lisa Thompson",
+    "role": "Office Manager",
+    "phone": "(555) 678-9012",
+    "email": "lisa@construction.com",
+    "responsibilities": ["Administrative support", "Document management", "Client scheduling"],
+    "current_projects": ["All projects - administrative support"]
+  },
+  {
+    "name": "Tom Anderson",
+    "role": "Site Supervisor",
+    "phone": "(555) 789-0123",
+    "email": "tom@construction.com",
+    "responsibilities": ["On-site supervision", "Safety compliance", "Daily reports"],
+    "current_projects": ["PROJ-002", "PROJ-003"]
+  },
+  {
+    "name": "Rachel Green",
+    "role": "Estimator",
+    "phone": "(555) 890-1234",
+    "email": "rachel@construction.com",
+    "responsibilities": ["Cost estimation", "Bid preparation", "Budget analysis"],
+    "current_projects": ["New project bids"]
+  }
+]

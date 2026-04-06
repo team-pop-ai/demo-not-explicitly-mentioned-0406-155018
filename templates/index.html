@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Construction Project Intelligence</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Construction Project Intelligence</h1>
+            <p>Ask about any project - get instant structured answers</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="chat-section">
+                <div id="chat-history"></div>
+                
+                <div class="input-section">
+                    <input type="text" id="query-input" placeholder="What's the status on 1611 Payne Street permits?" />
+                    <button id="send-btn">Ask</button>
+                </div>
+                
+                <div id="loading" style="display: none;">
+                    <p>Processing your query...</p>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="section">
+                    <h3>Example Queries</h3>
+                    <div class="examples">
+                        <button class="example-btn" data-query="What's the status on 1611 Payne Street permits?">Status on 1611 Payne Street</button>
+                        <button class="example-btn" data-query="Who is handling the Morrison Plaza project?">Morrison Plaza contact</button>
+                        <button class="example-btn" data-query="What's pending this week?">What's pending this week</button>
+                        <button class="example-btn" data-query="When is the next inspection for Harbor View?">Harbor View inspection</button>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3>Available Projects</h3>
+                    <div id="projects-list">Loading projects...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatHistory = document.getElementById('chat-history');
+        const queryInput = document.getElementById('query-input');
+        const sendBtn = document.getElementById('send-btn');
+        const loading = document.getElementById('loading');
+        const projectsList = document.getElementById('projects-list');
+
+        // Load projects on page load
+        fetch('/projects')
+            .then(response => response.json())
+            .then(data => {
+                if (data.projects && data.projects.length > 0) {
+                    projectsList.innerHTML = data.projects.map(p => 
+                        `<div class="project-item">${p.address || p.project_name || 'Unnamed Project'}</div>`
+                    ).join('');
+                } else {
+                    projectsList.innerHTML = '<div class="project-item">No projects loaded</div>';
+                }
+            })
+            .catch(err => {
+                projectsList.innerHTML = '<div class="project-item">Error loading projects</div>';
+            });
+
+        // Handle example queries
+        document.querySelectorAll('.example-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const query = btn.getAttribute('data-query');
+                queryInput.value = query;
+                sendQuery();
+            });
+        });
+
+        // Send query function
+        async function sendQuery() {
+            const query = queryInput.value.trim();
+            if (!query) return;
+
+            // Add user message to chat
+            addMessage('user', query);
+            
+            // Show loading
+            loading.style.display = 'block';
+            sendBtn.disabled = true;
+            
+            try {
+                const response = await fetch('/query', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query })
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    addMessage('error', data.error);
+                } else {
+                    addStructuredResponse(data.result);
+                }
+            } catch (error) {
+                addMessage('error', 'Query failed: ' + error.message);
+            }
+            
+            loading.style.display = 'none';
+            sendBtn.disabled = false;
+            queryInput.value = '';
+        }
+
+        // Add message to chat
+        function addMessage(type, content) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.textContent = content;
+            chatHistory.appendChild(messageDiv);
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+        }
+
+        // Add structured response
+        function addStructuredResponse(result) {
+            const responseDiv = document.createElement('div');
+            responseDiv.className = 'message assistant structured';
+            
+            let html = '<div class="response-header">Project Intelligence Response</div>';
+            
+            if (result.project_identified && result.project_address) {
+                html += `<div class="response-section"><strong>Project:</strong> ${result.project_address}</div>`;
+            }
+            
+            if (result.current_status) {
+                html += `<div class="response-section"><strong>Current Status:</strong> ${result.current_status}</div>`;
+            }
+            
+            if (result.timeline) {
+                html += `<div class="response-section"><strong>Timeline:</strong> ${result.timeline}</div>`;
+            }
+            
+            if (result.next_steps && result.next_steps.length > 0) {
+                html += '<div class="response-section"><strong>Next Steps:</strong>';
+                html += '<ul>' + result.next_steps.map(step => `<li>${step}</li>`).join('') + '</ul></div>';
+            }
+            
+            if (result.responsible_parties && result.responsible_parties.length > 0) {
+                html += '<div class="response-section"><strong>Responsible Parties:</strong>';
+                html += '<ul>' + result.responsible_parties.map(party => `<li>${party}</li>`).join('') + '</ul></div>';
+            }
+            
+            if (result.additional_details && result.additional_details.length > 0) {
+                html += '<div class="response-section"><strong>Additional Details:</strong>';
+                html += '<ul>' + result.additional_details.map(detail => `<li>${detail}</li>`).join('') + '</ul></div>';
+            }
+            
+            if (result.response && !result.project_identified) {
+                html += `<div class="response-section">${result.response}</div>`;
+            }
+            
+            responseDiv.innerHTML = html;
+            chatHistory.appendChild(responseDiv);
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+        }
+
+        // Event listeners
+        sendBtn.addEventListener('click', sendQuery);
+        queryInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendQuery();
+        });
+
+        // Focus input on load
+        queryInput.focus();
+    </script>
+</body>
+</html>

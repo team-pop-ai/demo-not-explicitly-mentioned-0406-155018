@@ -1,0 +1,118 @@
+[
+  {
+    "project_id": "PROJ-001",
+    "address": "1611 Payne Street",
+    "project_name": "Payne Street Renovation",
+    "permit_status": "Submitted - Pending Review",
+    "timeline": {
+      "permit_submission": "2024-01-15",
+      "expected_approval": "2024-02-15",
+      "construction_start": "2024-03-01",
+      "estimated_completion": "2024-07-30"
+    },
+    "current_phase": "Permit Review",
+    "drawings": "Rev 2.1 submitted",
+    "specifications": "Complete - on file",
+    "next_steps": [
+      "Follow up with city planning office",
+      "Schedule pre-construction meeting",
+      "Order long-lead materials"
+    ],
+    "responsible_parties": [
+      {
+        "role": "Project Manager",
+        "name": "Sarah Chen",
+        "contact": "sarah@construction.com"
+      },
+      {
+        "role": "Permit Expediter", 
+        "name": "Mike Rodriguez",
+        "contact": "mike@permits.com"
+      }
+    ],
+    "status_updates": [
+      {
+        "date": "2024-01-20",
+        "update": "Permit documents submitted to city",
+        "updated_by": "Mike Rodriguez"
+      }
+    ],
+    "budget_status": "On track - $485K allocated"
+  },
+  {
+    "project_id": "PROJ-002",
+    "address": "Morrison Plaza",
+    "project_name": "Morrison Plaza Office Build-out",
+    "permit_status": "Approved",
+    "timeline": {
+      "construction_start": "2024-01-08",
+      "estimated_completion": "2024-04-15"
+    },
+    "current_phase": "Electrical rough-in",
+    "drawings": "Current - Rev 3.0",
+    "specifications": "Complete",
+    "next_steps": [
+      "Complete electrical rough-in by Jan 30",
+      "Schedule electrical inspection",
+      "Begin drywall installation"
+    ],
+    "responsible_parties": [
+      {
+        "role": "Project Manager",
+        "name": "David Kim",
+        "contact": "david@construction.com"
+      },
+      {
+        "role": "Electrical Contractor",
+        "name": "Lightning Electric",
+        "contact": "info@lightningelectric.com"
+      }
+    ],
+    "status_updates": [
+      {
+        "date": "2024-01-22",
+        "update": "Electrical rough-in 75% complete",
+        "updated_by": "David Kim"
+      }
+    ],
+    "budget_status": "Slightly over - tracking $12K above budget"
+  },
+  {
+    "project_id": "PROJ-003",
+    "address": "Harbor View Condos",
+    "project_name": "Harbor View Residential Complex",
+    "permit_status": "Approved",
+    "timeline": {
+      "construction_start": "2023-11-01",
+      "estimated_completion": "2024-08-30"
+    },
+    "current_phase": "Framing inspection scheduled",
+    "drawings": "Current - Rev 4.2",
+    "specifications": "Updated for code compliance",
+    "next_steps": [
+      "Framing inspection scheduled for Jan 25",
+      "Prepare for plumbing rough-in",
+      "Order windows and exterior materials"
+    ],
+    "responsible_parties": [
+      {
+        "role": "Project Manager",
+        "name": "Jennifer Walsh",
+        "contact": "jennifer@construction.com"
+      },
+      {
+        "role": "Building Inspector",
+        "name": "City Inspector Johnson",
+        "contact": "inspections@cityoffice.gov"
+      }
+    ],
+    "status_updates": [
+      {
+        "date": "2024-01-18",
+        "update": "Framing complete, ready for inspection",
+        "updated_by": "Jennifer Walsh"
+      }
+    ],
+    "budget_status": "On track - $1.2M project"
+  }
+]
